@@ -402,6 +402,8 @@ yay -Qe
 yay -S <package>
 # Remove a package, its configuration, and dependencies
 yay -Rsn <package>
+# Show unrequired dependencies
+yay -Qdt
 
 # List all files owned by a package
 yay -Ql <package>
