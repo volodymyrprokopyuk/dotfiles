@@ -28,10 +28,19 @@ margin_ends = 0
 padding = 0
 start = ["workspaces", "taskbar"]
 center = ["weather", "clock"]
-end = ["privacy", "cpu", "ram", "battery", "volume", "network", "keyboard_layout"]
+end = ["cpu", "ram", "gpu", "battery", "volume", "network", "keyboard_layout"]
 
 [widget.clock]
 format = "{:%a %d %b %H:%M:%S}"
+
+[widget.gpu]
+type = "sysmon"
+stat = "gpu_usage"
+glyph = "gpu-usage"
+show_value = true
+
+[system.monitor]
+gpu_poll_seconds = 2.0
 
 [lockscreen]
 lock_before_suspend = false
