@@ -5,4 +5,5 @@
 (package! indent-bars)
 (package! rainbow-delimiters)
 (package! highlight-parentheses)
+(package! magit)
 (package! jinx)

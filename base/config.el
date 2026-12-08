@@ -7,6 +7,10 @@
   (add-to-list 'initial-frame-alist '(fullscreen . maximized))
   ;; Skip confirmation on exit
   (setq confirm-kill-emacs nil)
+  ;; Enable box/bar cursor in terminal
+  (unless (display-graphic-p)
+    (require 'evil-terminal-cursor-changer)
+    (evil-terminal-cursor-changer-activate))
   ;; Start calendar from Monday
   (after! calendar
     (setq calendar-week-start-day 1))
@@ -159,6 +163,18 @@
   (evil-define-key 'normal 'global (kbd "[ s") #'jinx-previous))
 
 ;; Programming
+(defun config-git ()
+  (use-package! git-commit
+    :config
+    (global-git-commit-mode 1)))
+
+(defun config-sql ()
+  (setq sql-product 'postgres)
+  (add-hook! 'sql-mode-hook
+    ;; Enable completion of words in buffer
+    (defun my/sql-abbrev-capf-h ()
+      (abbrev-mode +1)
+      (add-hook 'completion-at-point-functions #'cape-abbrev 10 t))))
 
 (defun config-org ()
   (after! org
@@ -206,14 +222,6 @@
       (modify-syntax-entry ?\n ">" (syntax-table))
       (modify-syntax-entry ?/ "." (syntax-table))))))
 
-(defun config-sql ()
-  (setq sql-product 'postgres)
-  (add-hook! 'sql-mode-hook
-    ;; Enable completion of words in buffer
-    (defun my/sql-abbrev-capf-h ()
-      (abbrev-mode +1)
-      (add-hook 'completion-at-point-functions #'cape-abbrev 10 t))))
-
 (defun config-overwrite ()
   ;; Track position in closed files
   (save-place-mode 1))
@@ -232,10 +240,11 @@
 (config-spell)
 
 ;; Programming
+(config-git)
+(config-sql)
 (config-org)
 (config-lilypond)
 (config-kdl)
 (config-d2)
-(config-sql)
 
 (config-overwrite)
