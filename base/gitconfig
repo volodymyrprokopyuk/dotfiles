@@ -7,7 +7,6 @@ git config --global diff.algorithm "histogram"
 git config --global status.showUntrackedFiles "all"
 git config --global credential.helper "cache --timeout=86400"
 git config --global core.quotepath "false"
-git config --global core.autocrlf "false"
 git config --global core.pager "delta"
 git config --global delta.syntax-theme "1337"
 git config --global delta.minus-style 'syntax "#480000"'
